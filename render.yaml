@@ -1,0 +1,25 @@
+# Render Blueprint — deploy as its own Docker web service, independent of
+# wimm-website. In Render: New > Blueprint, point it at this repo, set the
+# root directory to services/ai-gateway.
+services:
+  - type: web
+    name: wimm-ai-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      # Full Firebase service-account JSON (same project as the app:
+      # where-is-my-medicine-it). Used to verify the app's Firebase ID
+      # tokens — never committed.
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_AGENT_API_KEY
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        sync: false
